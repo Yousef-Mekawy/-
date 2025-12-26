@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليلك لحماية نفسك إلكترونيًا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #0d47a1;
+            --accent-color: #34a853;
+            --warning-color: #ea4335;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --gray-color: #5f6368;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* رأس الموقع */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* القسم الرئيسي */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(52, 168, 83, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: #2d9247;
+            transform: translateY(-3px);
+        }
+        
+        /* قسم النصائح */
+        .tips-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+        
+        .tip-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .tip-icon {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        
+        .tip-content {
+            padding: 1.5rem;
+        }
+        
+        .tip-content h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .tip-content p {
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+        }
+        
+        .tip-tag {
+            display: inline-block;
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* قسم أدوات الحماية */
+        .tools-section {
+            background-color: white;
+            padding: 3rem 0;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tools-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tool-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+        
+        .tool-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .tool-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tool-icon {
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .tool-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .tool-info p {
+            color: var(--gray-color);
+        }
+        
+        /* قسم الاختبار التفاعلي */
+        .quiz-section {
+            background-color: #f0f7ff;
+            padding: 3rem 0;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .quiz-question {
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-question h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background-color: #e8f0fe;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--accent-color);
+            background-color: #e6f4ea;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: var(--warning-color);
+            background-color: #fce8e6;
+        }
+        
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .quiz-result h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-result p {
+            margin-bottom: 1.5rem;
+            color: var(--gray-color);
+        }
+        
+        .restart-quiz {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .restart-quiz:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: #e8eaed;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc1c6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #5f6368;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #5f6368;
+            color: #9aa0a6;
+            font-size: 0.9rem;
+        }
+        
+        /* التجاوب مع الأجهزة المختلفة */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .tips-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .tool-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tool-icon {
+                margin-left: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الموقع -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>الحماية الإلكترونية</h1>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#tips">نصائح أمنية</a></li>
+                        <li><a href="#tools">أدوات الحماية</a></li>
+                        <li><a href="#quiz">اختبار أمني</a></li>
+                        <li><a href="#resources">موارد إضافية</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>كيف تحمي نفسك إلكترونيًا في العالم الرقمي</h2>
+            <p>في عصر التكنولوجيا المتقدمة، أصبحت حماية بياناتك وهويةك الرقمية أكثر أهمية من أي وقت مضى. تعلم كيفية حماية نفسك من التهديدات الإلكترونية الشائعة.</p>
+            <a href="#tips" class="cta-button">ابدأ رحلة الحماية</a>
+        </div>
+    </section>
+
+    <!-- قسم النصائح الأمنية -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <h2 class="section-title">نصائح أمنية أساسية</h2>
+            <div class="tips-grid">
+                <!-- بطاقة النصيحة 1 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">كلمات المرور</span>
+                        <h3>استخدم كلمات مرور قوية</h3>
+                        <p>استخدم كلمات مرور طويلة ومعقدة تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز. تجنب استخدام المعلومات الشخصية أو الكلمات الشائعة.</p>
+                        <p>استخدم مدير كلمات المرور لتوليد كلمات مرور قوية وتخزينها بأمان.</p>
+                    </div>
+                </div>
+                
+                <!-- بطاقة النصيحة 2 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">المصادقة الثنائية</span>
+                        <h3>فعّل المصادقة الثنائية</h3>
+                        <p>تفعيل المصادقة الثنائية (2FA) على جميع حساباتك المهمة يضيف طبقة حماية إضافية تتطلب منك إدخال رمز ثانٍ بالإضافة إلى كلمة المرور.</p>
+                        <p>استخدم تطبيقات المصادقة مثل Google Authenticator أو Authy.</p>
+                    </div>
+                </div>
+                
+                <!-- بطاقة النصيحة 3 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">الروابط المشبوهة</span>
+                        <h3>احذر من الروابط المشبوهة</h3>
+                        <p>لا تنقر على الروابط في الرسائل الإلكترونية أو الرسائل النصية من مصادر غير موثوقة. تحقق دائمًا من عنوان URL قبل النقر.</p>
+                        <p>ابحث عن علامات الخداع مثل الأخطاء الإملائية أو أسماء النطاقات غير المألوفة.</p>
+                    </div>
+                </div>
+                
+                <!-- بطاقة النصيحة 4 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">التحديثات</span>
+                        <h3>حدث برامجك باستمرار</h3>
+                        <p>احرص على تحديث نظام التشغيل وجميع التطبيقات والبرامج على أجهزتك باستمرار. تحتوي التحديثات غالبًا على إصلاحات لثغرات أمنية.</p>
+                        <p>فعّل التحديثات التلقائية عندما تكون متاحة.</p>
+                    </div>
+                </div>
+                
+                <!-- بطاقة النصيحة 5 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">الشبكات العامة</span>
+                        <h3>تجنب شبكات Wi-Fi العامة</h3>
+                        <p>تجنب إجراء معاملات حساسة مثل الدفع الإلكتروني أو الدخول إلى الحسابات المصرفية عند الاتصال بشبكات Wi-Fi عامة.</p>
+                        <p>استخدم شبكة VPN مشفرة إذا اضطررت لاستخدام شبكة عامة.</p>
+                    </div>
+                </div>
+                
+                <!-- بطاقة النصيحة 6 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-file-archive"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">النسخ الاحتياطي</span>
+                        <h3>احتفظ بنسخ احتياطية</h3>
+                        <p>قم بنسخ بياناتك الهامة احتياطيًا بشكل منتظم إلى أجهزة تخزين خارجية أو خدمات سحابية موثوقة.</p>
+                        <p>استخدم نظام النسخ الاحتياطي 3-2-1: ثلاث نسخ من البيانات، على نوعين مختلفين من الوسائط، مع نسخة واحدة خارج الموقع.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أدوات الحماية -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title">أدوات الحماية الموصى بها</h2>
+            <div class="tools-list">
+                <!-- أداة 1 -->
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>برامج مكافحة الفيروسات</h4>
+                        <p>تثبيت برامج مكافحة فيروسات موثوقة وتحديثها باستمرار. بعض الخيارات الجيدة: Bitdefender، Kaspersky، Norton.</p>
+                    </div>
+                </div>
+                
+                <!-- أداة 2 -->
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>مدير كلمات المرور</h4>
+                        <p>استخدم مدير كلمات مرور مثل LastPass أو 1Password أو Bitwarden لإدارة كلمات مرور قوية وفريدة لكل حساب.</p>
+                    </div>
+                </div>
+                
+                <!-- أداة 3 -->
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>شبكات VPN</h4>
+                        <p>استخدم شبكة VPN موثوقة لتشفير اتصالك بالإنترنت وإخفاء عنوان IP الخاص بك. خيارات جيدة: ExpressVPN، NordVPN، ProtonVPN.</p>
+                    </div>
+                </div>
+                
+                <!-- أداة 4 -->
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>مانع الإعلانات</h4>
+                        <p>استخدم مانع إعلانات مثل uBlock Origin لحماية نفسك من الإعلانات الضارة والتعقب عبر الإنترنت.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاختبار التفاعلي -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <h2 class="section-title">اختبر معرفتك الأمنية</h2>
+            <div class="quiz-container">
+                <div id="quizContent">
+                    <div class="quiz-question active" id="question1">
+                        <h3>1. ما هي أفضل ممارسة لإنشاء كلمة مرور قوية؟</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="true">استخدام مجموعة من الأحرف الكبيرة والصغيرة والأرقام والرموز بطول 12 حرفًا على الأقل</div>
+                            <div class="quiz-option" data-correct="false">استخدام اسم حيوانك الأليف أو تاريخ ميلادك</div>
+                            <div class="quiz-option" data-correct="false">استخدام نفس كلمة المرور لعدة حسابات مع إضافة رقم مختلف</div>
+                            <div class="quiz-option" data-correct="false">كتابة كلمة مرور بسيطة يسهل تذكرها مثل "123456"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question2">
+                        <h3>2. ما هي المصادقة الثنائية (2FA)؟</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="false">استخدام كلمتي مرور مختلفتين للحساب</div>
+                            <div class="quiz-option" data-correct="true">إضافة طبقة حماية إضافية تتطلب منك إدخال رمز ثانٍ بالإضافة إلى كلمة المرور</div>
+                            <div class="quiz-option" data-correct="false">استخدام حسابين منفصلين لنفس الخدمة</div>
+                            <div class="quiz-option" data-correct="false">تسجيل الدخول من جهازين مختلفين في نفس الوقت</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question" id="question3">
+                        <h3>3. ماذا يجب أن تفعل إذا تلقيت بريدًا إلكترونيًا مشبوهًا يطلب معلومات شخصية؟</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="false">الرد على البريد الإلكتروني لمعرفة المزيد</div>
+                            <div class="quiz-option" data-correct="false">النقر على الروابط الموجودة فيه للتحقق من مصدرها</div>
+                            <div class="quiz-option" data-correct="false">تقديم المعلومات المطلوبة إذا بدا البريد رسميًا</div>
+                            <div class="quiz-option" data-correct="true">عدم الرد وحذف البريد الإلكتروني وعدم النقر على أي روابط</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-result" id="quizResult">
+                        <h3>نتيجة الاختبار</h3>
+                        <p id="resultText">لقد أجبت على <span id="correctCount">0</span> من أصل 3 أسئلة بشكل صحيح!</p>
+                        <p id="resultMessage"></p>
+                        <button class="restart-quiz" id="restartQuiz">إعادة الاختبار</button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="restart-quiz" id="nextQuestion" style="display: none;">السؤال التالي</button>
+                    <button class="restart-quiz" id="submitQuiz" style="background-color: var(--accent-color);">تقديم الإجابات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer id="resources">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن الموقع</h3>
+                    <p>هذا موقع توعوي يهدف إلى تعزيز الوعي بالأمن الإلكتروني وتقديم نصائح عملية لحماية المستخدمين في العالم الرقمي.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#tips">نصائح أمنية</a></li>
+                        <li><a href="#tools">أدوات الحماية</a></li>
+                        <li><a href="#quiz">اختبار أمني</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>موارد إضافية</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">دورات مجانية في الأمن الإلكتروني</a></li>
+                        <li><a href="#">أحدث التهديدات الأمنية</a></li>
+                        <li><a href="#">أدوات فحص الاختراق</a></li>
+                        <li><a href="#">مراكز الإبلاغ عن الجرائم الإلكترونية</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 موقع الحماية الإلكترونية. جميع الحقوق محفوظة. هذا موقع تعليمي توعوي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تنفيذ القائمة المتنقلة
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.getElementById('mainNav').style.display = 'none';
+                }
+            });
+        });
+
+        // ضبط القائمة عند تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('mainNav').style.display = 'block';
+            } else {
+                document.getElementById('mainNav').style.display = 'none';
+            }
+        });
+
+        // تهيئة المتغيرات للاختبار
+        let userAnswers = [];
+        let currentQuestion = 0;
+        const questions = document.querySelectorAll('.quiz-question');
+        const nextButton = document.getElementById('nextQuestion');
+        const submitButton = document.getElementById('submitQuiz');
+        const quizResult = document.getElementById('quizResult');
+        const resultText = document.getElementById('resultText');
+        const resultMessage = document.getElementById('resultMessage');
+        const restartButton = document.getElementById('restartQuiz');
+
+        // إعداد أحداث النقر على خيارات الاختبار
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // إزالة التحديد من جميع الخيارات في هذا السؤال
+                const parentQuestion = this.closest('.quiz-question');
+                parentQuestion.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // تحديد الخيار الحالي
+                this.classList.add('selected');
+                
+                // حفظ إجابة المستخدم
+                const questionId = parentQuestion.id;
+                userAnswers[questionId] = this.getAttribute('data-correct') === 'true';
+                
+                // إظهار زر السؤال التالي
+                if (parentQuestion.id !== 'question3') {
+                    nextButton.style.display = 'inline-block';
+                } else {
+                    submitButton.style.display = 'inline-block';
+                }
+            });
+        });
+
+        // حدث زر السؤال التالي
+        nextButton.addEventListener('click', function() {
+            questions[currentQuestion].classList.remove('active');
+            currentQuestion++;
+            questions[currentQuestion].classList.add('active');
+            nextButton.style.display = 'none';
+        });
+
+        // حدث زر تقديم الإجابات
+        submitButton.addEventListener('click', function() {
+            // حساب النتيجة
+            let correctAnswers = 0;
+            questions.forEach(question => {
+                if (userAnswers[question.id]) {
+                    correctAnswers++;
+                }
+            });
+            
+            // عرض النتيجة
+            document.getElementById('correctCount').textContent = correctAnswers;
+            
+            // عرض رسالة مخصصة حسب النتيجة
+            if (correctAnswers === 3) {
+                resultMessage.textContent = "ممتاز! لديك معرفة قوية بمبادئ الأمن الإلكتروني. استمر في تحديث معرفتك للبقاء آمنًا.";
+            } else if (correctAnswers === 2) {
+                resultMessage.textContent = "جيد! لديك معرفة جيدة بالأمن الإلكترو<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليلك لحماية نفسك إلكترونيًا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إضافة أنماط جديدة للأقسام الجديدة */
+        
+        /* قسم أنواع التهديدات */
+        .threats-section {
+            background-color: #fff9f9;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 20px;
+        }
+        
+        .threats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        
+        .threat-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--warning-color);
+        }
+        
+        .threat-card:nth-child(2) {
+            border-left-color: #fbbc05;
+        }
+        
+        .threat-card:nth-child(3) {
+            border-left-color: var(--primary-color);
+        }
+        
+        .threat-card:nth-child(4) {
+            border-left-color: var(--accent-color);
+        }
+        
+        .threat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .threat-header {
+            background-color: #fce8e6;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .threat-icon {
+            background-color: var(--warning-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .threat-card:nth-child(2) .threat-header {
+            background-color: #fef7e0;
+        }
+        
+        .threat-card:nth-child(2) .threat-icon {
+            background-color: #fbbc05;
+        }
+        
+        .threat-card:nth-child(3) .threat-header {
+            background-color: #e8f0fe;
+        }
+        
+        .threat-card:nth-child(3) .threat-icon {
+            background-color: var(--primary-color);
+        }
+        
+        .threat-card:nth-child(4) .threat-header {
+            background-color: #e6f4ea;
+        }
+        
+        .threat-card:nth-child(4) .threat-icon {
+            background-color: var(--accent-color);
+        }
+        
+        .threat-header h4 {
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .threat-content {
+            padding: 1.5rem;
+        }
+        
+        .threat-content p {
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+        }
+        
+        .threat-solution {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .threat-solution h5 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        /* قسم الخطوات العملية */
+        .steps-section {
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .steps-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+        
+        .steps-timeline::before {
+            content: "";
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-color);
+        }
+        
+        .step-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .step-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        
+        .step-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .step-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1;
+            flex-shrink: 0;
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .step-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            width: calc(50% - 50px);
+        }
+        
+        .step-item:nth-child(odd) .step-content {
+            margin-right: 50px;
+        }
+        
+        .step-item:nth-child(even) .step-content {
+            margin-left: 50px;
+        }
+        
+        .step-content h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-content h4 span {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        /* قسم حاسبة قوة كلمة المرور */
+        .password-checker-section {
+            background-color: #f0f7ff;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 20px;
+        }
+        
+        .password-checker {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .password-input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .password-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .password-input-wrapper {
+            position: relative;
+        }
+        
+        .password-input-wrapper input {
+            width: 100%;
+            padding: 15px 50px 15px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .password-input-wrapper input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .password-strength-meter {
+            margin-bottom: 1.5rem;
+        }
+        
+        .strength-visual {
+            height: 10px;
+            background-color: #e1e5e9;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 5px;
+            transition: all 0.5s ease;
+        }
+        
+        .strength-text {
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .password-criteria {
+            margin-top: 1.5rem;
+        }
+        
+        .criteria-list {
+            list-style: none;
+        }
+        
+        .criteria-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .criteria-list i {
+            color: #ccc;
+        }
+        
+        .criteria-list .met {
+            color: var(--accent-color);
+        }
+        
+        .criteria-list .not-met {
+            color: var(--warning-color);
+        }
+        
+        /* قسم الإحصائيات */
+        .stats-section {
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            margin-bottom: 3rem;
+            border-radius: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq-section {
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .faq-question h4 {
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        .faq-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* تحديث الأنماط السابقة للتجاوب */
+        @media (max-width: 992px) {
+            .step-content {
+                width: calc(50% - 30px);
+            }
+            
+            .step-item:nth-child(odd) .step-content {
+                margin-right: 30px;
+            }
+            
+            .step-item:nth-child(even) .step-content {
+                margin-left: 30px;
+            }
+            
+            .threats-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .steps-timeline::before {
+                right: 30px;
+                transform: none;
+            }
+            
+            .step-item {
+                flex-direction: row !important;
+                margin-right: 0;
+            }
+            
+            .step-icon {
+                right: 30px;
+                transform: translateX(50%);
+            }
+            
+            .step-content {
+                width: calc(100% - 80px);
+                margin-right: 80px !important;
+                margin-left: 0 !important;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .step-content {
+                width: calc(100% - 60px);
+                margin-right: 60px !important;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .threats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .password-checker {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الموقع -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>الحماية الإلكترونية</h1>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#threats">التهديدات</a></li>
+                        <li><a href="#tips">نصائح أمنية</a></li>
+                        <li><a href="#steps">خطوات عملية</a></li>
+                        <li><a href="#tools">أدوات الحماية</a></li>
+                        <li><a href="#quiz">اختبار أمني</a></li>
+                        <li><a href="#password">فحص كلمة المرور</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>كيف تحمي نفسك إلكترونيًا في العالم الرقمي</h2>
+            <p>في عصر التكنولوجيا المتقدمة، أصبحت حماية بياناتك وهويةك الرقمية أكثر أهمية من أي وقت مضى. تعلم كيفية حماية نفسك من التهديدات الإلكترونية الشائعة.</p>
+            <a href="#threats" class="cta-button">ابدأ رحلة الحماية</a>
+        </div>
+    </section>
+
+    <!-- قسم التهديدات الإلكترونية -->
+    <section class="threats-section" id="threats">
+        <div class="container">
+            <h2 class="section-title">أهم التهديدات الإلكترونية الشائعة</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--gray-color); max-width: 800px; margin-right: auto; margin-left: auto;">
+                تعرف على أشهر التهديدات الإلكترونية التي قد تتعرض لها وكيفية التعامل معها.
+            </p>
+            
+            <div class="threats-grid">
+                <!-- تهديد 1 -->
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <div class="threat-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <div>
+                            <h4>التصيد الاحتيالي (Phishing)</h4>
+                            <p style="color: var(--gray-color); font-size: 0.9rem;">أكثر التهديدات انتشارًا</p>
+                        </div>
+                    </div>
+                    <div class="threat-content">
+                        <p>هجوم إلكتروني يهدف إلى خداع المستخدمين للحصول على معلومات حساسة مثل كلمات المرور وأرقام البطاقات الائتمانية عبر انتحال هوية مؤسسات موثوقة.</p>
+                        <div class="threat-solution">
+                            <h5>كيف تحمي نفسك:</h5>
+                            <p>• تحقق دائمًا من عنوان البريد الإلكتروني للمرسل<br>• لا تنقر على الروابط في الرسائل المشبوهة<br>• تأكد من أن الموقع يستخدم بروتوكول HTTPS</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- تهديد 2 -->
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <div class="threat-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div>
+                            <h4>برامج الفدية (Ransomware)</h4>
+                            <p style="color: var(--gray-color); font-size: 0.9rem;">تهديد خطير للبيانات</p>
+                        </div>
+                    </div>
+                    <div class="threat-content">
+                        <p>برنامج خبيث يقوم بتشفير ملفات الضحية ويمنع الوصول إليها، ثم يطالب بدفع فدية مقابل مفتاح فك التشفير.</p>
+                        <div class="threat-solution">
+                            <h5>كيف تحمي نفسك:</h5>
+                            <p>• احتفظ بنسخ احتياطية منتظمة للبيانات<br>• ثبّت برامج مكافحة فيروسات محدثة<br>• لا تفتح مرفقات البريد الإلكتروني المشبوهة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- تهديد 3 -->
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <div class="threat-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div>
+                            <h4>سرقة الهوية</h4>
+                            <p style="color: var(--gray-color); font-size: 0.9rem;">جريمة العصر الرقمي</p>
+                        </div>
+                    </div>
+                    <div class="threat-content">
+                        <p>استخدام شخص ما لمعلوماتك الشخصية دون إذنك لارتكاب جرائم مثل فتح حسابات بنكية أو الحصول على قروض أو ارتكاب جرائم أخرى باسمك.</p>
+                        <div class="threat-solution">
+                            <h5>كيف تحمي نفسك:</h5>
+                            <p>• شارك أقل قدر ممكن من المعلومات الشخصية online<br>• استخدم كلمات مرور قوية وفريدة لكل حساب<br>• راقب كشوفاتك البنكية بانتظام</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- تهديد 4 -->
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <div class="threat-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div>
+                            <h4>هجمات شبكات Wi-Fi العامة</h4>
+                            <p style="color: var(--gray-color); font-size: 0.9rem;">خطر في الأماكن العامة</p>
+                        </div>
+                    </div>
+                    <div class="threat-content">
+                        <p>استغلال نقاط الاتصال اللاسلكية العامة غير الآمنة لاعتراض البيانات المرسلة بين جهازك والإنترنت، بما في ذلك كلمات المرور والمعلومات الحساسة.</p>
+                        <div class="threat-solution">
+                            <h5>كيف تحمي نفسك:</h5>
+                            <p>• تجنب إجراء معاملات حساسة على شبكات Wi-Fi عامة<br>• استخدم شبكة VPN مشفرة<br>• تأكد من تعطيل مشاركة الملفات عند الاتصال بشبكات عامة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النصائح الأمنية (القسم الأصلي) -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <h2 class="section-title">نصائح أمنية أساسية</h2>
+            <div class="tips-grid">
+                <!-- بطاقات النصائح (نفس المحتوى الأصلي) -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">كلمات المرور</span>
+                        <h3>استخدم كلمات مرور قوية</h3>
+                        <p>استخدم كلمات مرور طويلة ومعقدة تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز. تجنب استخدام المعلومات الشخصية أو الكلمات الشائعة.</p>
+                        <p>استخدم مدير كلمات المرور لتوليد كلمات مرور قوية وتخزينها بأمان.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">المصادقة الثنائية</span>
+                        <h3>فعّل المصادقة الثنائية</h3>
+                        <p>تفعيل المصادقة الثنائية (2FA) على جميع حساباتك المهمة يضيف طبقة حماية إضافية تتطلب منك إدخال رمز ثانٍ بالإضافة إلى كلمة المرور.</p>
+                        <p>استخدم تطبيقات المصادقة مثل Google Authenticator أو Authy.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="tip-content">
+                        <span class="tip-tag">التحديثات</span>
+                        <h3>حدث برامجك باستمرار</h3>
+                        <p>احرص على تحديث نظام التشغيل وجميع التطبيقات والبرامج على أجهزتك باستمرار. تحتوي التحديثات غالبًا على إصلاحات لثغرات أمنية.</p>
+                        <p>فعّل التحديثات التلقائية عندما تكون متاحة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخطوات العملية -->
+    <section class="steps-section" id="steps">
+        <div class="container">
+            <h2 class="section-title">خطوات عملية لحماية نفسك إلكترونيًا</h2>
+            <div class="steps-timeline">
+                <!-- خطوة 1 -->
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4><span>1</span> قم بتقييم وضعك الأمني الحالي</h4>
+                        <p>ابدأ بتقييم شامل لحساباتك وأجهزتك. تحقق من إعدادات الخصوصية على جميع حساباتك الاجتماعية، وتأكد من أن جميع أجهزتك محمية بكلمات مرور قوية، وتحقق من سجل تسجيلات الدخول غير المعتادة لحساباتك.</p>
+                    </div>
+                </div>
+                
+                <!-- خطوة 2 -->
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4><span>2</span> قوّي كلمات المرور الخاصة بك</h4>
+                        <p>غيّر كلمات المرور الضعيفة والمتكررة. استخدم كلمة مرور فريدة وقوية لكل حساب. فكّر في استخدام مدير كلمات مرور موثوق لتوليد كلمات مرور معقدة وتخزينها بأمان.</p>
+                    </div>
+                </div>
+                
+                <!-- خطوة 3 -->
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4><span>3</span> فعّل المصادقة الثنائية</h4>
+                        <p>تفعيل المصادقة الثنائية (2FA) على جميع الحسابات المهمة مثل البريد الإلكتروني والحسابات المصرفية ووسائل التواصل الاجتماعي. استخدم تطبيق مصادقة بدلاً من الرسائل النصية عندما يكون ذلك ممكنًا.</p>
+                    </div>
+                </div>
+                
+                <!-- خطوة 4 -->
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-cloud-download-alt"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4><span>4</span> احتفظ بنسخ احتياطية</h4>
+                        <p>أنشئ نسخًا احتياطية منتظمة لبياناتك المهمة. استخدم قاعدة 3-2-1: ثلاث نسخ من البيانات، على نوعين مختلفين من الوسائط، مع نسخة واحدة على الأقل خارج الموقع (سحابيًا أو في موقع آخر).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إحصائيات مهمة -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">إحصائيات تهمك</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">81%</div>
+                    <div class="stat-text">من خروقات البيانات ناتجة عن كلمات مرور ضعيفة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">43%</div>
+                    <div class="stat-text">من الهجمات الإلكترونية تستهدف الشركات الصغيرة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-text">من خروقات الأمن الإلكتروني بسبب خطأ بشري</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">64%</div>
+                    <div class="stat-text">من الأشخاص يستخدمون نفس كلمة المرور لحسابات متعددة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أدوات الحماية (القسم الأصلي) -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title">أدوات الحماية الموصى بها</h2>
+            <div class="tools-list">
+                <!-- المحتوى الأصلي -->
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>برامج مكافحة الفيروسات</h4>
+                        <p>تثبيت برامج مكافحة فيروسات موثوقة وتحديثها باستمرار. بعض الخيارات الجيدة: Bitdefender، Kaspersky، Norton.</p>
+                    </div>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <div class="tool-info">
+                        <h4>مدير كلمات المرور</h4>
+                        <p>استخدم مدير كلمات مرور مثل LastPass أو 1Password أو Bitwarden لإدارة كلمات مرور قوية وفريدة لكل حساب.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حاسبة قوة كلمة المرور -->
+    <section class="password-checker-section" id="password">
+        <div class="container">
+            <h2 class="section-title">فحص قوة كلمة المرور</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--gray-color); max-width: 800px; margin-right: auto; margin-left: auto;">
+                أدخل كلمة المرور التي تريد استخدامها لفحص قوتها ومعرفة نقاط الضعف فيها.
+            </p>
+            
+            <div class="password-checker">
+                <div class="password-input-group">
+                    <label for="passwordInput">كلمة المرور:</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور لفحصها">
+                        <button class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="password-strength-meter">
+                    <div class="strength-visual">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">أدخل كلمة المرور</div>
+                </div>
+                
+                <div class="password-criteria">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">معايير كلمة المرور القوية:</h4>
+                    <ul class="criteria-list" id="criteriaList">
+                        <li><i class="fas fa-check-circle" id="lengthCheck"></i> 8 أحرف على الأقل</li>
+                        <li><i class="fas fa-check-circle" id="lowercaseCheck"></i> تحتوي على أحرف صغيرة</li>
+                        <li><i class="fas fa-check-circle" id="uppercaseCheck"></i> تحتوي على أحرف كبيرة</li>
+                        <li><i class="fas fa-check-circle" id="numberCheck"></i> تحتوي على أرقام</li>
+                        <li><i class="fas fa-check-circle" id="specialCheck"></i> تحتوي على رموز خاصة (!@#$%^&*)</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background-color: #f8f9fa; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">نصائح لتحسين كلمة المرور:</h4>
+                    <p id="passwordTips" style="color: var(--gray-color);">استخدم مزيجًا من الأحرف الكبيرة والصغيرة والأرقام والرموز لجعل كلمة المرور أقوى.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <!-- سؤال 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>ما هي كلمة المرور القوية؟</h4>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>كلمة المرور القوية هي تلك التي تحتوي على 12 حرفًا على الأقل، وتجمع بين الأحرف الكبيرة والصغيرة والأرقام والرموز الخاصة. يجب أن تكون فريدة ولا تحتوي على معلومات شخصية يسهل تخمينها.</p>
+                    </div>
+                </div>
+                
+                <!-- سؤال 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>هل شبكات VPN آمنة تمامًا؟</h4>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>شبكات VPN توفر طبقة إضافية من الأمان عن طريق تشفير اتصالك بالإنترنت، ولكنها ليست حلاً سحريًا. يجب اختيار موفر VPN موثوق وقراءة سياسة الخصوصية الخاصة به. لا تزال بحاجة إلى ممارسات أمنية جيدة حتى عند استخدام VPN.</p>
+                    </div>
+                </div>
+                
+                <!-- سؤال 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>كيف أعرف إذا تم اختراق حسابي؟</h4>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>من العلامات الشائعة لاختراق الحساب: نشاط غير معتاد مثل تسجيلات دخول من أماكن أو أجهزة غير مألوفة، رسائل بريدية مرسلة من حسابك لم ترسلها، تغييرات في الإعدادات لم تقم بها، وطلبات إعادة تعيين كلمة المرور لم تطلبها.</p>
+                    </div>
+                </div>
+                
+                <!-- سؤال 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>كم مرة يجب تغيير كلمات المرور؟</h4>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>لم يعد يوصى بتغيير كلمات المرور بانتظام إلا إذا اشتبه في اختراقها. بدلاً من ذلك، ركز على استخدام كلمات مرور قوية وفريدة لكل حساب، وتفعيل المصادقة الثنائية. إذا كانت كلمة المرور قوية وفريدة، فلا حاجة لتغييرها الدوري.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاختبار التفاعلي (القسم الأصلي) -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <h2 class="section-title">اختبر معرفتك الأمنية</h2>
+            <div class="quiz-container">
+                <div id="quizContent">
+                    <div class="quiz-question active" id="question1">
+                        <h3>1. ما هي أفضل ممارسة لإنشاء كلمة مرور قوية؟</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="true">استخدام مجموعة من الأحرف الكبيرة والصغيرة والأرقام والرموز بطول 12 حرفًا على الأقل</div>
+                            <div class="quiz-option" data-correct="false">استخدام اسم حيوانك الأليف أو تاريخ ميلادك</div>
+                            <div class="quiz-option" data-correct="false">استخدام نفس كلمة المرور لعدة حسابات مع إضافة رقم مختلف</div>
+                            <div class="quiz-option" data-correct="false">كتابة كلمة مرور بسيطة يسهل تذكرها مثل "123456"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-result" id="quizResult">
+                        <h3>نتيجة الاختبار</h3>
+                        <p id="resultText">لقد أجبت على <span id="correctCount">0</span> من أصل 1 سؤال بشكل صحيح!</p>
+                        <p id="resultMessage"></p>
+                        <button class="restart-quiz" id="restartQuiz">إعادة الاختبار</button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="restart-quiz" id="submitQuiz" style="background-color: var(--accent-color);">تقديم الإجابات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن الموقع</h3>
+                    <p>هذا موقع توعوي يهدف إلى تعزيز الوعي بالأمن الإلكتروني وتقديم نصائح عملية لحماية المستخدمين في العالم الرقمي.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#threats">التهديدات</a></li>
+                        <li><a href="#steps">خطوات عملية</a></li>
+                        <li><a href="#password">فحص كلمة المرور</a></li>
+                        <li><a href="#quiz">اختبار أمني</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@cybersafety.com</li>
+                        <li><i class="fas fa-phone"></i> +966 123 456 789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 موقع الحماية الإلكترونية. جميع الحقوق محفوظة. هذا موقع تعليمي توعوي.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">تم التصميم باستخدام HTML5، CSS3 و JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إضافة أكواد JavaScript للوظائف الجديدة
+
+        // فحص قوة كلمة المرور
+        document.getElementById('passwordInput').addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        // تبديل رؤية كلمة المرور
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // وظيفة فحص قوة كلمة المرور
+        function checkPasswordStrength(password) {
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            const passwordTips = document.getElementById('passwordTips');
+            
+            // معايير الفحص
+            const hasMinLength = password.length >= 8;
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasNumbers = /\d/.test(password);
+            const hasSpecialChars = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            
+            // تحديث أيقونات المعايير
+            updateCriteriaIcon('lengthCheck', hasMinLength);
+            updateCriteriaIcon('lowercaseCheck', hasLowerCase);
+            updateCriteriaIcon('uppercaseCheck', hasUpperCase);
+            updateCriteriaIcon('numberCheck', hasNumbers);
+            updateCriteriaIcon('specialCheck', hasSpecialChars);
+            
+            // حساب القوة
+            let strength = 0;
+            let tips = [];
+            
+            if (hasMinLength) strength += 20;
+            if (hasLowerCase) strength += 20;
+            if (hasUpperCase) strength += 20;
+            if (hasNumbers) strength += 20;
+            if (hasSpecialChars) strength += 20;
+            
+            // تحديث شريط القوة
+            strengthFill.style.width = strength + '%';
+            
+            // تحديث نص القوة والألوان
+            if (strength === 0) {
+                strengthFill.style.backgroundColor = '#e1e5e9';
+                strengthText.textContent = 'أدخل كلمة المرور';
+                strengthText.style.color = '#5f6368';
+            } else if (strength <= 40) {
+                strengthFill.style.backgroundColor = '#ea4335';
+                strengthText.textContent = 'ضعيفة جدًا';
+                strengthText.style.color = '#ea4335';
+                passwordTips.textContent = 'أضف المزيد من الأحرف والرموز لتعزيز كلمة المرور. حاول أن تستخدم مزيجًا من الأحرف الكبيرة والصغيرة والأرقام.';
+            } else if (strength <= 60) {
+                strengthFill.style.backgroundColor = '#fbbc05';
+                strengthText.textContent = 'ضعيفة';
+                strengthText.style.color = '#fbbc05';
+                passwordTips.textContent = 'كلمة المرور مقبولة ولكن يمكن تحسينها. أضف رموزًا خاصة أو أرقامًا إضافية لزيادة القوة.';
+            } else if (strength <= 80) {
+                strengthFill.style.backgroundColor = '#34a853';
+                strengthText.textContent = 'جيدة';
+                strengthText.style.color = '#34a853';
+                passwordTips.textContent = 'كلمة المرور جيدة! للحصول على قوة أفضل، حاول زيادة طولها أو إضافة رموز إضافية.';
+            } else {
+                strengthFill.style.backgroundColor = '#1a73e8';
+                strengthText.textContent = 'قوية جدًا';
+                strengthText.style.color = '#1a73e8';
+                passwordTips.textContent = 'ممتاز! كلمة المرور قوية وآمنة. تأكد من استخدام كلمة مرور فريدة لكل حساب.';
+            }
+        }
+
+        // تحديث أيقونات معايير كلمة المرور
+        function updateCriteriaIcon(elementId, condition) {
+            const icon = document.getElementById(elementId);
+            if (condition) {
+                icon.classList.remove('fa-check-circle', 'not-met');
+                icon.classList.add('fa-check-circle', 'met');
+            } else {
+                icon.classList.remove('fa-check-circle', 'met');
+                icon.classList.add('fa-check-circle', 'not-met');
+            }
+        }
+
+        // الأسئلة الشائعة - تفعيل/إلغاء تفعيل
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.closest('.faq-item');
+                faqItem.classList.toggle('active');
+                
+                // إغلاق الأسئلة الأخرى
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // تعديل كود الاختبار التفاعلي ليتناسب مع سؤال واحد
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parentQuestion = this.closest('.quiz-question');
+                parentQuestion.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+            });
+        });
+
+        document.getElementById('submitQuiz').addEventListener('click', function() {
+            const selectedOption = document.querySelector('.quiz-option.selected');
+            let correctAnswers = 0;
+            
+            if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                correctAnswers = 1;
+            }
+            
+            document.getElementById('correctCount').textContent = correctAnswers;
+            
+            if (correctAnswers === 1) {
+                document.getElementById('resultMessage').textContent = "ممتاز! إجابة صحيحة. لديك فهم جيد لمبادئ كلمة المرور القوية.";
+            } else {
+                document.getElementById('resultMessage').textContent = "للأسف الإجابة غير صحيحة. راجع قسم نصائح كلمات المرور لتعلم كيفية إنشاء كلمات مرور قوية.";
+            }
+            
+            document.querySelector('.quiz-question').style.display = 'none';
+            document.getElementById('submitQuiz').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+        });
+
+        document.getElementById('restartQuiz').addEventListener('click', function() {
+            document.querySelector('.quiz-question').style.display = 'block';
+            document.getElementById('submitQuiz').style.display = 'inline-block';
+            document.getElementById('quizResult').style.display = 'none';
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        });
+
+        // الحفاظ على الكود الأصلي للتنقل والقائمة المتنقلة
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.getElementById('mainNav').style.display = 'none';
+                }
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('mainNav').style.display = 'block';
+            } else {
+                document.getElementById('mainNav').style.display = 'none';
+            }
+        });
+
+        // التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // التأكد من إخفاء القائمة المتنقلة عند التحميل على الأجهزة الصغيرة
+        window.addEventListener('load', function() {
+            if (window.innerWidth <= 768) {
+                document.getElementById('mainNav').style.display = 'none';
+            }
+            
+            // تهيئة فحص كلمة المرور
+            checkPasswordStrength('');
+        });
+    </script>
+</body>
+</html>
